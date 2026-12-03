@@ -130,6 +130,11 @@ h3 { font-size: 1.19rem; font-weight: 780; }
 .timetable thead { background: var(--sky); color: var(--blue-dark); }
 .timetable th:first-child { width: clamp(5.7rem, 20vw, 12rem); }
 .timetable small { display: block; margin-top: .25rem; color: var(--muted); font-size: .92em; }
+.reflection-shortcut { margin-top: .9rem; }
+.reflection-body { max-width: 52rem; margin-inline: auto; }
+.reflection-body .section-head > p:last-child { max-width: 42rem; }
+.reflection-frame { display: block; width: 100%; height: 78vh; min-height: 26rem; border: 1px solid var(--line); border-radius: .55rem; background: var(--sky); }
+.reflection-link { margin: 0 0 .8rem; }
 .forms-band { background: #132d52; color: #fff; }
 .forms-band .section-head > p:last-child { color: #dce7f9; }
 .form-card { color: var(--ink); display: grid; align-content: start; justify-items: start; gap: .58rem; }
@@ -159,4 +164,9 @@ h3 { font-size: 1.19rem; font-weight: 780; }
   .participation, .case-grid, .program-grid, .form-grid { grid-template-columns: minmax(0,1fr); gap: .8rem; }
   .participation li { padding-top: .65rem; }
   .split > .section-head { margin-bottom: .25rem; }
+}
+@media (max-width: 28rem) {
+  :root { --header-offset: 9.25rem; }
+  .nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .nav a { justify-content: center; }
 }
