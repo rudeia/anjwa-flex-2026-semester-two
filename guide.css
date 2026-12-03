@@ -110,11 +110,11 @@ h3 { font-size: 1.19rem; font-weight: 780; }
 .reading-shortcut { margin-top: 1.1rem; }
 .reading-guide { background: #fff; border: 1px solid var(--line); border-radius: .55rem; padding: clamp(1rem, 3vw, 1.8rem); }
 .reading-guide h3:not(:first-child) { margin-top: 1.4rem; }
-.reading-guide p, .reading-prompts { margin-top: .45rem; max-width: 48rem; }
+.reading-guide p { margin-top: .45rem; max-width: 48rem; }
 .reading-guide .button { margin-top: .65rem; }
-.reading-prompts { padding-left: 1.4rem; margin-bottom: 0; }
-.reading-prompts li + li { margin-top: .3rem; }
-.reading-prompts strong { margin-right: .35rem; }
+.reading-paths { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: .8rem; margin: .8rem 0; }
+.reading-paths > div { background: var(--sky); border-radius: .4rem; padding: 1rem; }
+.reading-paths h4 { margin: 0; color: var(--blue-dark); font-size: 1.05rem; line-height: 1.5; word-break: keep-all; }
 .reading-guide .reading-delivery { margin-top: 1.1rem; padding-top: .8rem; border-top: 1px solid var(--line); }
 .case-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; }
 .case-card { padding: 1.25rem; border-top: .2rem solid #6289bd; background: white; }
