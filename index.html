@@ -207,21 +207,31 @@
       <div class="section-head editor-heading">
           <p class="eyebrow">12월 16일(수) 7교시 · 각 반 교실</p>
           <h2 id="reflection-title">개인 자기평가서</h2>
-          <p>이 페이지에서 자기평가서를 작성해 PDF로 내려받으세요. 완성한 PDF 한 개를 구글 폼에 첨부해 제출합니다.</p>
+          <p>활동 중 기억나는 장면 하나를 떠올려 보세요. 궁금했던 점, 내가 한 일, 어려울 때 해 본 시도, 알게 된 점과 다음 질문을 내 말로 씁니다. 완성한 글은 PDF로 내려받아 구글 폼에 제출하세요.</p>
       </div>
       <div class="editor-layout">
         <aside class="editor-guide">
           <h3>작성 순서</h3>
           <nav class="editor-menu" aria-label="자기평가서 목차">
-            <a href="#reflection-editor">학생 정보와 활동</a>
             <a href="#reflection-choice">작성할 양식 선택하기</a>
+            <a href="#reflection-info">학생 정보와 활동</a>
             <a href="#reflection-strengths">역량과 장면 돌아보기</a>
             <a href="#reflection-submit">PDF 제출하기</a>
           </nav>
         </aside>
         <div class="editor-main">
         <form id="reflection-editor" method="dialog" autocomplete="off">
-          <fieldset class="reflection-block">
+          <fieldset class="reflection-block" id="reflection-choice">
+            <legend>어떤 활동을 돌아보나요?</legend>
+            <p class="reflection-instruction">아래에서 양식 하나를 선택하면 작성 문항과 예시가 열립니다.</p>
+            <div class="reflection-types">
+              <label><input type="radio" name="reflection-kind" value="subject" aria-controls="subject-questions" required><span><strong>과목별 자기평가서</strong>수업에서 생긴 질문을 조사하거나 실험한 경험을 씁니다.</span></label>
+              <label><input type="radio" name="reflection-kind" value="activity" aria-controls="activity-questions" required><span><strong>활동 중심 자기평가서</strong>체험·실습·특강 등에서 직접 해 본 일과 달라진 생각을 씁니다.</span></label>
+            </div>
+            <button class="button ghost" id="reflection-go" type="button" hidden>선택한 문항으로 이동</button>
+            <p class="reflection-source">안좌고 교육과정 도우미 양식에 이번 활동을 돌아보는 질문과 작성 예시를 보탰습니다. 서술 문항은 겪은 일에 맞게 골라 쓰세요. <a href="https://anjwa-career.vercel.app/#selfEvaluation" target="_blank" rel="noopener noreferrer">도우미 원본 양식 보기</a></p>
+          </fieldset>
+          <fieldset class="reflection-block" id="reflection-info">
             <legend>학생 정보와 활동</legend>
             <div class="student-fields">
               <label>학번<input id="reflection-number" type="text" inputmode="numeric" required></label>
@@ -234,55 +244,59 @@
             <label for="reflection-detail">과목명 또는 활동명 <span id="reflection-detail-note">(선택)</span></label>
             <input id="reflection-detail" type="text" placeholder="예: 화학 계열 탐구, 도예 실습">
           </fieldset>
-          <fieldset class="reflection-block" id="reflection-choice">
-            <legend>작성할 양식</legend>
-            <div class="reflection-types">
-              <label><input type="radio" name="reflection-kind" value="subject" required><span><strong>과목별 자기평가서</strong>탐구 질문과 수업 개념, 과정과 결과를 중심으로 씁니다.</span></label>
-              <label><input type="radio" name="reflection-kind" value="activity" required><span><strong>활동 중심 자기평가서</strong>체험·실습에서 맡은 역할과 협력한 과정을 자율활동 양식에 씁니다.</span></label>
-            </div>
-            <p class="reflection-source">서술 문항은 선택입니다. 실제로 경험한 내용을 골라 적으세요. <a href="https://anjwa-career.vercel.app/#selfEvaluation" target="_blank" rel="noopener noreferrer">교육과정 도우미 원본 양식 보기</a></p>
-          </fieldset>
-          <fieldset class="reflection-block" data-kind="subject" hidden disabled><legend>과목별 자기평가서</legend><div class="reflection-question"><label for="reflection-subject-motivation">탐구 동기</label>
-      <p id="reflection-subject-motivation-hint">수업 중 어떤 개념, 사례, 자료에서 호기심이 생겼는지 적어보세요.</p><textarea id="reflection-subject-motivation" rows="3" aria-describedby="reflection-subject-motivation-hint"></textarea></div>
+          <fieldset id="subject-questions" class="reflection-block" data-kind="subject" tabindex="-1" hidden disabled>
+    <legend>과목별 자기평가서</legend>
+    <details class="reflection-example"><summary>가상 작성 예시 · 그림자 길이 탐구</summary><p>빛의 직진을 배우고 손전등의 높이가 그림자 길이에 어떤 영향을 주는지 궁금했다. 나는 손전등 높이와 그림자 길이를 재서 표에 적었다. 첫 측정 때는 손전등과 물체 사이 거리까지 달라져서 표만 보고 이유를 설명하기 어려웠다. 바닥에 위치를 표시하고 다시 재니 손전등을 낮출수록 그림자가 길어졌다. 다음에는 높이를 고정하고 거리만 바꿔 보고 싶다.</p></details>
+    <div class="reflection-question"><label for="reflection-subject-motivation">탐구 동기</label>
+      <p id="reflection-subject-motivation-hint">수업이나 실습, 특강에서 무엇을 보거나 듣고 더 알아보고 싶어졌나요?</p><textarea id="reflection-subject-motivation" rows="3" aria-describedby="reflection-subject-motivation-hint"></textarea></div>
 <div class="reflection-question"><label for="reflection-subject-question">탐구 질문</label>
-      <p id="reflection-subject-question-hint">내가 해결하고 싶은 질문을 한 문장으로 적어보세요.</p><textarea id="reflection-subject-question" rows="3" aria-describedby="reflection-subject-question-hint"></textarea></div>
+      <p id="reflection-subject-question-hint">그때 알고 싶었던 점을 질문 한 문장으로 쓴다면 무엇인가요?</p><textarea id="reflection-subject-question" rows="3" aria-describedby="reflection-subject-question-hint"></textarea></div>
 <div class="reflection-question"><label for="reflection-subject-concept">수업 개념 연결</label>
-      <p id="reflection-subject-concept-hint">수업에서 배운 개념, 용어, 원리와 어떻게 연결되는지 적어보세요.</p><textarea id="reflection-subject-concept" rows="3" aria-describedby="reflection-subject-concept-hint"></textarea></div>
+      <p id="reflection-subject-concept-hint">수업에서 배운 개념이 질문의 어느 부분을 이해하는 데 도움이 됐나요?</p><textarea id="reflection-subject-concept" rows="3" aria-describedby="reflection-subject-concept-hint"></textarea></div>
 <div class="reflection-question"><label for="reflection-subject-process">탐구 과정</label>
-      <p id="reflection-subject-process-hint">자료 조사, 실험, 비교, 토론, 분석, 발표 등 실제 과정을 적어보세요.</p><textarea id="reflection-subject-process" rows="3" aria-describedby="reflection-subject-process-hint"></textarea></div>
-<div class="reflection-question"><label for="reflection-subject-result">탐구 결과</label>
-      <p id="reflection-subject-result-hint">알게 된 점, 해석한 내용, 정리한 결론을 적어보세요.</p><textarea id="reflection-subject-result" rows="3" aria-describedby="reflection-subject-result-hint"></textarea></div>
+      <p id="reflection-subject-process-hint">질문에 답하려고 어떤 방법을 썼나요? 그 방법을 고른 까닭은 무엇인가요?</p><textarea id="reflection-subject-process" rows="3" aria-describedby="reflection-subject-process-hint" placeholder="___을 확인하려고 ___을 해 보았다."></textarea></div>
+<div class="reflection-question"><label for="reflection-subject-role">내가 맡은 역할</label>
+      <p id="reflection-subject-role-hint">내가 찾은 자료나 내린 결정, 직접 만든 것 중 하나를 골라 보세요. 탐구에 어떻게 쓰였나요?</p><textarea id="reflection-subject-role" rows="3" aria-describedby="reflection-subject-role-hint"></textarea></div>
 <div class="reflection-question"><label for="reflection-subject-limit">한계와 보완</label>
-      <p id="reflection-subject-limit-hint">자료나 방법의 한계, 더 확인해야 할 점을 적어보세요.</p><textarea id="reflection-subject-limit" rows="3" aria-describedby="reflection-subject-limit-hint"></textarea></div>
+      <p id="reflection-subject-limit-hint">확인하기 어려운 점이 있었다면, 어떻게 해 보았나요? 다음에 바꿔 볼 방법을 적어도 좋습니다.</p><textarea id="reflection-subject-limit" rows="3" aria-describedby="reflection-subject-limit-hint"></textarea></div>
+<div class="reflection-question"><label for="reflection-subject-result">탐구 결과</label>
+      <p id="reflection-subject-result-hint">어떤 답을 얻었나요? 그렇게 생각한 근거를 관찰, 자료, 결과물에서 하나 골라 보세요.</p><textarea id="reflection-subject-result" rows="3" aria-describedby="reflection-subject-result-hint" placeholder="___에서 ___을 확인했다."></textarea></div>
+<div class="reflection-question"><label for="reflection-subject-reflection">배운 점과 변화</label>
+      <p id="reflection-subject-reflection-hint">지금은 무엇을 더 잘 설명할 수 있나요? 처음 생각과 달라진 점을 적어도 좋습니다.</p><textarea id="reflection-subject-reflection" rows="3" aria-describedby="reflection-subject-reflection-hint"></textarea></div>
 <div class="reflection-question"><label for="reflection-subject-followUp">후속 탐구·실천</label>
-      <p id="reflection-subject-followUp-hint">다음 수업, 다른 과목, 동아리, 진로활동, 실천으로 어떻게 이어갈지 적어보세요.</p><textarea id="reflection-subject-followUp" rows="3" aria-describedby="reflection-subject-followUp-hint"></textarea></div>
+      <p id="reflection-subject-followUp-hint">아직 남은 질문이나 새로 생긴 질문은 무엇인가요? 어떻게 확인해 보고 싶나요?</p><textarea id="reflection-subject-followUp" rows="3" aria-describedby="reflection-subject-followUp-hint" placeholder="다음에는 ___이 궁금해서 ___을 해 보고 싶다."></textarea></div>
 <details class="reflection-reading"><summary>관련 독서 기록 작성하기 (선택)</summary><div class="reflection-question"><label for="reflection-subject-book">독서 기록</label>
-      <p id="reflection-subject-book-hint">예: 팩트풀니스(한스 로슬링)</p><textarea id="reflection-subject-book" rows="3" aria-describedby="reflection-subject-book-hint"></textarea></div>
+      <p id="reflection-subject-book-hint">탐구와 관련해 읽은 책이 있다면 제목과 저자를 적어 주세요.</p><textarea id="reflection-subject-book" rows="3" aria-describedby="reflection-subject-book-hint"></textarea></div>
 <div class="reflection-question"><label for="reflection-subject-bookReflection">책을 읽고 느낀 점</label>
-      <p id="reflection-subject-bookReflection-hint">책을 통해 새롭게 알게 된 점, 생각이 달라진 부분을 적어보세요.</p><textarea id="reflection-subject-bookReflection" rows="3" aria-describedby="reflection-subject-bookReflection-hint"></textarea></div>
+      <p id="reflection-subject-bookReflection-hint">어떤 대목이 기억에 남았고 그 이유는 무엇인가요?</p><textarea id="reflection-subject-bookReflection" rows="3" aria-describedby="reflection-subject-bookReflection-hint"></textarea></div>
 <div class="reflection-question"><label for="reflection-subject-bookConnection">독서와 과목의 연결</label>
-      <p id="reflection-subject-bookConnection-hint">책의 내용이 수업 개념, 탐구 질문, 후속 활동과 어떻게 연결되는지 적어보세요.</p><textarea id="reflection-subject-bookConnection" rows="3" aria-describedby="reflection-subject-bookConnection-hint"></textarea></div></details></fieldset><fieldset class="reflection-block" data-kind="activity" hidden disabled><legend>활동 중심 자기평가서 (자율활동)</legend><div class="reflection-question"><label for="reflection-activity-activityName">주요 활동</label>
-      <p id="reflection-activity-activityName-hint">학급·학교 프로그램이나 프로젝트의 이름과 핵심 내용을 적어보세요.</p><textarea id="reflection-activity-activityName" rows="3" aria-describedby="reflection-activity-activityName-hint"></textarea></div>
+      <p id="reflection-subject-bookConnection-hint">책의 어떤 내용이 수업 개념을 이해하거나 탐구 질문에 답하는 데 도움이 됐나요?</p><textarea id="reflection-subject-bookConnection" rows="3" aria-describedby="reflection-subject-bookConnection-hint"></textarea></div></details>
+  </fieldset><fieldset id="activity-questions" class="reflection-block" data-kind="activity" tabindex="-1" hidden disabled>
+    <legend>활동 중심 자기평가서 (자율활동)</legend>
+    <details class="reflection-example"><summary>가상 작성 예시 · 도예 실습</summary><p>컵을 만들다가 손잡이를 붙인 자리에 왜 틈이 생기는지 궁금했다. 내가 맡은 일은 몸체에 손잡이를 붙이는 것이었다. 첫 시도에서 손잡이 한쪽이 들떠 선생님의 시범을 다시 봤다. 이번에는 맞닿는 두 면을 긁고 흙물을 바른 뒤 눌러 붙였다. 두 번의 작업 사진을 비교해 보니 두 번째에는 이음새의 틈이 줄었다. 마른 뒤에도 차이가 남는지 다음 시간에 살펴보고 싶다.</p></details>
+    <div class="reflection-question"><label for="reflection-activity-activityName">주요 활동</label>
+      <p id="reflection-activity-activityName-hint">이번 활동에서 가장 기억에 남는 장면은 무엇인가요?</p><textarea id="reflection-activity-activityName" rows="3" aria-describedby="reflection-activity-activityName-hint"></textarea></div>
 <div class="reflection-question"><label for="reflection-activity-motivation">참여 계기와 문제의식</label>
-      <p id="reflection-activity-motivation-hint">왜 참여했고, 학교생활에서 어떤 문제나 필요를 발견했는지 적어보세요.</p><textarea id="reflection-activity-motivation" rows="3" aria-describedby="reflection-activity-motivation-hint"></textarea></div>
+      <p id="reflection-activity-motivation-hint">활동을 시작할 때 궁금했던 점이나 해 보고 싶었던 일은 무엇인가요?</p><textarea id="reflection-activity-motivation" rows="3" aria-describedby="reflection-activity-motivation-hint"></textarea></div>
 <div class="reflection-question"><label for="reflection-activity-role">내가 맡은 역할</label>
-      <p id="reflection-activity-role-hint">공식 직책뿐 아니라 조사, 의견 수렴, 기록, 조정 등 실제로 맡은 일을 적어보세요.</p><textarea id="reflection-activity-role" rows="3" aria-describedby="reflection-activity-role-hint"></textarea></div>
+      <p id="reflection-activity-role-hint">내가 직접 한 일 하나를 골라 보세요. 내가 던진 질문이나 남긴 기록도 좋습니다.</p><textarea id="reflection-activity-role" rows="3" aria-describedby="reflection-activity-role-hint" placeholder="내가 직접 한 일은 ___이었다."></textarea></div>
 <div class="reflection-question"><label for="reflection-activity-process">실행 과정</label>
-      <p id="reflection-activity-process-hint">의견 조사, 회의, 자료 분석, 캠페인, 제작, 발표 등 실제 과정을 순서대로 적어보세요.</p><textarea id="reflection-activity-process" rows="3" aria-describedby="reflection-activity-process-hint"></textarea></div>
+      <p id="reflection-activity-process-hint">그 일을 어떤 방법으로 했나요? 그렇게 하기로 한 이유는 무엇인가요?</p><textarea id="reflection-activity-process" rows="3" aria-describedby="reflection-activity-process-hint"></textarea></div>
 <div class="reflection-question"><label for="reflection-activity-collaboration">협력과 문제 해결</label>
-      <p id="reflection-activity-collaboration-hint">의견 차이, 어려움, 피드백을 어떻게 조정하고 해결했는지 적어보세요.</p><textarea id="reflection-activity-collaboration" rows="3" aria-describedby="reflection-activity-collaboration-hint"></textarea></div>
+      <p id="reflection-activity-collaboration-hint">어렵거나 의견이 달랐던 순간이 있었다면, 혼자 또는 함께 어떤 방법을 시도했나요?</p><textarea id="reflection-activity-collaboration" rows="3" aria-describedby="reflection-activity-collaboration-hint"></textarea></div>
 <div class="reflection-question"><label for="reflection-activity-result">결과와 변화</label>
-      <p id="reflection-activity-result-hint">활동 전후 달라진 점, 결과물, 참여 반응 등 확인할 수 있는 변화를 적어보세요.</p><textarea id="reflection-activity-result" rows="3" aria-describedby="reflection-activity-result-hint"></textarea></div>
+      <p id="reflection-activity-result-hint">내가 한 일의 결과는 무엇인가요? 결과물, 기록, 들은 반응 중 하나를 근거로 들어 보세요.</p><textarea id="reflection-activity-result" rows="3" aria-describedby="reflection-activity-result-hint" placeholder="___을 보며 ___을 알 수 있었다."></textarea></div>
 <div class="reflection-question"><label for="reflection-activity-reflection">배운 점과 성장</label>
-      <p id="reflection-activity-reflection-hint">공동체 안에서 무엇을 배우고 나의 태도나 판단이 어떻게 달라졌는지 적어보세요.</p><textarea id="reflection-activity-reflection" rows="3" aria-describedby="reflection-activity-reflection-hint"></textarea></div>
-<details class="reflection-reading"><summary>관련 독서 기록 작성하기 (선택)</summary><div class="reflection-question"><label for="reflection-activity-book">독서 기록</label>
-      <p id="reflection-activity-book-hint">제목(저자)의 형태로 적어보세요.</p><textarea id="reflection-activity-book" rows="3" aria-describedby="reflection-activity-book-hint"></textarea></div>
-<div class="reflection-question"><label for="reflection-activity-bookReflection">독서로 달라진 생각</label>
-      <p id="reflection-activity-bookReflection-hint">책을 읽기 전후 생각이 어떻게 달라졌는지 적어보세요.</p><textarea id="reflection-activity-bookReflection" rows="3" aria-describedby="reflection-activity-bookReflection-hint"></textarea></div>
-<div class="reflection-question"><label for="reflection-activity-bookConnection">독서와 활동의 연결</label>
-      <p id="reflection-activity-bookConnection-hint">책에서 얻은 질문이나 관점을 활동에 어떻게 적용했는지 적어보세요.</p><textarea id="reflection-activity-bookConnection" rows="3" aria-describedby="reflection-activity-bookConnection-hint"></textarea></div></details>
+      <p id="reflection-activity-reflection-hint">활동 전과 비교해 내 생각이나 행동에서 달라진 점은 무엇인가요?</p><textarea id="reflection-activity-reflection" rows="3" aria-describedby="reflection-activity-reflection-hint"></textarea></div>
 <div class="reflection-question"><label for="reflection-activity-followUp">다음 실천</label>
-      <p id="reflection-activity-followUp-hint">보완하거나 다음 학년에 이어가고 싶은 활동을 적어보세요.</p><textarea id="reflection-activity-followUp" rows="3" aria-describedby="reflection-activity-followUp-hint"></textarea></div></fieldset>
+      <p id="reflection-activity-followUp-hint">활동을 마친 뒤 무엇이 더 궁금한가요? 다음에 어떻게 알아보거나 직접 해 볼 수 있을까요?</p><textarea id="reflection-activity-followUp" rows="3" aria-describedby="reflection-activity-followUp-hint" placeholder="___을 더 알아보기 위해 먼저 ___을 해 보고 싶다."></textarea></div>
+<details class="reflection-reading"><summary>관련 독서 기록 작성하기 (선택)</summary><div class="reflection-question"><label for="reflection-activity-book">독서 기록</label>
+      <p id="reflection-activity-book-hint">활동과 관련해 읽은 책이 있다면 제목과 저자를 적어 주세요.</p><textarea id="reflection-activity-book" rows="3" aria-describedby="reflection-activity-book-hint"></textarea></div>
+<div class="reflection-question"><label for="reflection-activity-bookReflection">독서로 달라진 생각</label>
+      <p id="reflection-activity-bookReflection-hint">책의 어떤 대목에서 내 생각을 다시 돌아보게 됐나요?</p><textarea id="reflection-activity-bookReflection" rows="3" aria-describedby="reflection-activity-bookReflection-hint"></textarea></div>
+<div class="reflection-question"><label for="reflection-activity-bookConnection">독서와 활동의 연결</label>
+      <p id="reflection-activity-bookConnection-hint">책에서 읽은 사례나 아이디어는 내 활동과 어떤 관련이 있었나요?</p><textarea id="reflection-activity-bookConnection" rows="3" aria-describedby="reflection-activity-bookConnection-hint"></textarea></div></details>
+  </fieldset>
           <fieldset class="reflection-block" id="reflection-strengths">
             <legend>강조하고 싶은 역량과 장면 <small>(선택)</small></legend>
             <div class="competency-options">
@@ -291,7 +305,7 @@
               <label><input type="checkbox" name="competency" value="공동체역량">공동체역량</label>
             </div>
             <label for="reflection-scene">강조하고 싶은 장면</label>
-            <textarea id="reflection-scene" rows="3" placeholder="선택한 역량이 드러난 상황과 내가 한 행동을 적어 보세요."></textarea>
+            <textarea id="reflection-scene" rows="3" placeholder="활동지, 발표, 실습 작품 등에서 선생님이 살펴볼 수 있는 부분이 있나요? 거기에 내가 남긴 흔적을 적어 보세요."></textarea>
           </fieldset>
           <p class="reflection-source">작성 내용은 이 화면에만 남습니다. 창을 닫거나 새로고침하기 전에 PDF를 내려받으세요.</p>
           <button id="reflection-download" class="button primary pdf-download" type="submit" disabled>자기평가서 PDF 내려받기</button>
@@ -316,7 +330,7 @@
         <div><h3>운영 전</h3><p>화학·물리학 계열은 기존 배정 명단을 확인합니다. 일반 팀은 구글 폼으로 받은 제안을 검토해 프로그램과 팀 편성을 안내합니다. 운영계획서에는 탐구 목표, 교시별 활동, 장소와 필요 물품을 정리합니다.</p></div>
         <div><h3>운영 중</h3><p>팀별 탐구 과정과 역할 분담을 살피고 결과물에 피드백을 제공합니다. 결과물 제출과 발표는 확정 일정에 따라 진행합니다.</p></div>
         <div><h3>진로 독서 지도</h3><p>월요일 주제 프로젝트와 별도로 운영합니다. 학생은 <a class="text-link" href="#reading">진로 독서 탭</a>에서 독후감과 선택 활동을 한 PDF로 만들어 전용 구글 폼에 제출합니다. 독후감에서는 책의 대목을 교과 개념과 어떻게 연결했는지 살펴보세요. 탐구 계획을 쓴 학생에게는 “어떤 자료를 어떻게 비교하면 질문에 답할 수 있을까?”, 심화 탐구 결과를 쓴 학생에게는 “책의 어떤 근거가 수업 때 품었던 질문에 답을 주었을까?”라고 물어보세요.</p></div>
-        <div><h3>운영 후</h3><p>16일 7교시에 학생들이 앱에서 자기평가서를 작성하고, PDF를 내려받아 제출용 구글 폼에 첨부하도록 안내합니다. 구글 폼의 응답에서 학생별 PDF를 확인합니다.</p><a class="text-link" href="#reflection">학생용 자기평가서 보기</a></div>
+        <div><h3>운영 후</h3><p>16일 7교시에 학생들이 자기평가서를 작성하고 PDF로 제출하도록 안내합니다. 제출물을 읽을 때는 학생이 맡았다고 쓴 일과 수업에서 관찰한 장면, 활동지나 결과물을 함께 살펴보세요. 후속 탐구는 학생이 이미 수행한 활동과 앞으로 해 보고 싶은 계획을 구분해 읽습니다.</p><a class="text-link" href="#reflection">학생용 자기평가서 보기</a></div>
 
       </div>
     </section>

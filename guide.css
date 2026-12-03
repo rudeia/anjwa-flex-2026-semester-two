@@ -166,6 +166,11 @@ summary { cursor: pointer; }
 .reflection-block :is(input,select,textarea):focus-visible { border-color: var(--green); outline: 2px solid var(--green); outline-offset: 1px; }
 .reflection-block > :last-child, .reflection-question:last-child textarea { margin-bottom: 0; }
 .reflection-question + .reflection-question { margin-top: 1.05rem; }
+.reflection-instruction { margin-bottom: .8rem; color: var(--muted); }
+#reflection-go { margin-top: .75rem; }
+.reflection-example { margin: 0 0 1.1rem; padding: .75rem 1rem; background: var(--mint); border-radius: .45rem; }
+.reflection-example summary { color: var(--green-deep); font-weight: 700; cursor: pointer; }
+.reflection-example p { margin-top: .65rem; }
 .reflection-question p, #review-guide { margin-top: .25rem; color: var(--muted); font-size: .93rem; }
 .student-fields, .reflection-types { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .2rem .95rem; }
 .reflection-types { gap: .65rem; }

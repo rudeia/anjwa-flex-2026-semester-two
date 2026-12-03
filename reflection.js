@@ -7,6 +7,7 @@
   const detail = document.getElementById("reflection-detail");
   const detailNote = document.getElementById("reflection-detail-note");
   const download = document.getElementById("reflection-download");
+  const goToQuestions = document.getElementById("reflection-go");
   const status = document.getElementById("reflection-status");
 
   function updateFields() {
@@ -14,12 +15,20 @@
     for (const group of groups) {
       group.hidden = group.disabled = group.dataset.kind !== selected;
     }
+    goToQuestions.hidden = !selected;
     detail.required = activity.value === "기타";
     if (!detail.required) detail.setCustomValidity("");
     detailNote.textContent = detail.required ? "(필수)" : "(선택)";
   }
 
   editor.addEventListener("change", updateFields);
+  goToQuestions.addEventListener("click", () => {
+    const activeGroup = groups.find((group) => !group.hidden);
+    if (activeGroup) {
+      activeGroup.focus({ preventScroll: true });
+      activeGroup.scrollIntoView();
+    }
+  });
   editor.addEventListener("input", (event) => {
     event.target.setCustomValidity?.("");
     status.textContent = "";
