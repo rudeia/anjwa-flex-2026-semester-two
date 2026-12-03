@@ -49,7 +49,7 @@
         competencies: Array.from(editor.querySelectorAll('input[name="competency"]:checked'), (box) => box.value),
         scene: document.getElementById("reflection-scene").value.trim(),
       });
-      status.textContent = "PDF를 만들었습니다. 내려받은 파일을 아래 구글 폼에 첨부해 주세요.";
+      status.textContent = "PDF를 만들었습니다. 파일을 확인한 뒤 아래 제출 안내를 따라 주세요.";
     } catch (error) {
       status.textContent = error.message || "PDF를 만들지 못했습니다. 다시 시도해 주세요.";
     } finally {
