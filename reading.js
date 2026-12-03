@@ -4,6 +4,14 @@
   const button = editor.querySelector('button[type="submit"]');
   const status = editor.querySelector('[role="status"]');
   const fields = editor.elements;
+  const reviewReference = document.getElementById("reading-review-reference");
+  const reviewPreview = document.getElementById("reading-review-preview");
+  const emptyReview = reviewPreview.textContent;
+
+  function updateReviewPreview() {
+    const review = fields.review.value;
+    reviewPreview.textContent = review.trim() ? review : emptyReview;
+  }
 
   function updatePath() {
     for (const group of groups) {
@@ -11,6 +19,8 @@
     }
   }
 
+  fields.review.addEventListener("input", updateReviewPreview);
+  reviewReference.addEventListener("toggle", updateReviewPreview);
   editor.addEventListener("change", updatePath);
   editor.addEventListener("input", (event) => {
     event.target.setCustomValidity?.("");
@@ -51,7 +61,11 @@
     }
   });
   updatePath();
-  window.addEventListener("pageshow", updatePath);
+  updateReviewPreview();
+  window.addEventListener("pageshow", () => {
+    updatePath();
+    updateReviewPreview();
+  });
   button.disabled = typeof window.downloadSchoolPdf !== "function";
   if (button.disabled) status.textContent = "PDF 기능을 불러오지 못했습니다. 작성을 시작하기 전에 페이지를 새로고침해 주세요.";
 })();

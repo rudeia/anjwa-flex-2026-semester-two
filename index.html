@@ -91,7 +91,7 @@
       <div class="section-head editor-heading">
           <p class="eyebrow">월요일 주제 프로젝트와 별도 활동</p>
           <h2 id="reading-title">교과 연계 진로 독서</h2>
-          <p>관심 있는 진로와 관련된 책을 한 권 읽고 독후감을 쓰세요. 이어서 탐구 계획이나 심화 탐구 결과 중 하나를 골라 쓰고, 두 글을 PDF 한 개로 내려받아 제출하세요.</p>
+          <p>관심 있는 진로와 관련된 책을 한 권 읽고 수업에서 배운 내용과 연결해 독후감을 쓰세요. 독후감에서 대목이나 질문 하나를 골라 탐구 계획 또는 심화 탐구 결과로 이어 가세요. 두 글을 PDF 한 개로 내려받아 제출하세요.</p>
       </div>
       <div class="editor-layout">
         <aside class="editor-guide">
@@ -126,39 +126,58 @@
           </fieldset>
           <fieldset class="reflection-block" id="reading-report">
             <legend>공통 · 교과 연계 독후감</legend>
-            <p id="review-guide">이 책을 고른 이유를 적고, 기억에 남은 대목 하나를 자기 말로 소개해 보세요. 그 대목을 읽으며 수업에서 배운 어떤 내용이 떠올랐나요? 관심 있는 일이나 직업에 대해 어떤 생각이 들었는지도 적어 보세요.</p>
-            <details class="reflection-example"><summary>독후감 예시 보기</summary><p>조리사가 되고 싶어서 주방에서 쓰는 재료 이야기가 담긴 이 책을 골랐다. 생선에 레몬즙을 뿌리는 건 자주 봤는데, 거기서 화학 시간에 배운 중화 반응이 일어난다는 게 신기했다. 나도 요리할 때 누가 “레몬은 왜 넣어?” 하고 물으면 그 이유까지 설명해 주고 싶다.</p></details>
+            <p id="review-guide">책을 고른 이유와 기억에 남은 대목을 자기 말로 소개해 보세요. 그 대목을 읽으며 수업에서 배운 어떤 내용이 떠올랐나요? 관심 있는 일이나 직업에 대해 어떤 생각이 들었는지도 써 보세요. 마지막에는 책을 읽으며 새로 궁금해진 점이나 수업 때부터 궁금했던 점을 한 문장으로 남겨 보세요.</p>
+            <details class="reflection-example">
+              <summary>독후감 예시 보기</summary>
+              <p>조리사가 되고 싶어서 주방에서 쓰는 재료 이야기가 담긴 이 책을 골랐다. 생선에 레몬즙을 뿌리는 건 자주 봤는데, 비린내가 줄어드는 이유까지 생각해 본 적은 없다. 나도 손님이 “레몬은 왜 넣어?” 하고 물으면 내 말로 설명해 주고 싶다.</p>
+              <p>레몬즙 이야기를 읽다 보니 화학 시간에 중화 반응을 배우며 품었던 질문이 떠올랐다. 요리할 때도 이런 반응이 일어날까?</p>
+            </details>
             <label for="reading-review">나의 독후감</label>
             <textarea id="reading-review" name="review" rows="7" aria-describedby="review-guide" required></textarea>
           </fieldset>
           <fieldset class="reflection-block" id="reading-choice">
             <legend>선택 활동 · 한 가지 고르기</legend>
+            <p class="reflection-instruction">독후감에 쓴 대목이나 질문 하나에서 시작해 보세요. 아래 두 가지 중 내 글을 이어 가기 좋은 활동을 하나 고르세요.</p>
             <div class="reflection-types">
-              <label><input type="radio" name="readingPath" value="plan" required><span><strong>탐구 계획</strong>책을 읽다가 새로 궁금해진 점이 있나요? 앞으로 어떻게 알아볼지 써 보세요.</span></label>
-              <label><input type="radio" name="readingPath" value="result" required><span><strong>심화 탐구 결과</strong>수업 때부터 궁금했던 점이 있나요? 책에서 어떤 단서를 찾았고 무엇을 알게 됐는지 써 보세요.</span></label>
+              <label><input type="radio" name="readingPath" value="plan" required><span><strong>탐구 계획</strong>독후감에 쓴 대목에서 새로 궁금해진 점을 골라 앞으로 어떻게 알아볼지 써 보세요.</span></label>
+              <label><input type="radio" name="readingPath" value="result" required><span><strong>심화 탐구 결과</strong>독후감을 쓰며 떠올린 수업 질문을 골라 책에서 어떤 답을 찾았는지 써 보세요.</span></label>
             </div>
+            <details id="reading-review-reference" class="reflection-reading">
+              <summary>내 독후감 다시 보기</summary>
+              <p id="reading-review-preview">독후감을 쓰면 여기에 작성한 글이 보입니다.</p>
+              <a class="text-link" href="#reading-report">독후감 작성란으로 돌아가기</a>
+            </details>
           </fieldset>
           <fieldset class="reflection-block" data-reading-path="plan" hidden disabled>
             <legend>탐구 계획</legend>
-            <details class="reflection-example"><summary>탐구 계획 예시 보기</summary><p>생선에 레몬즙을 뿌리면 비린내가 줄어든다는 대목에서 궁금한 게 생겼다. 레몬처럼 신맛이 나는 식초도 같은 역할을 할까?</p><p>먼저 레몬즙과 식초에는 각각 어떤 산이 들어 있는지 찾아볼 생각이다. 그런 다음 식품과학 자료에서 생선 요리에 식초를 쓰는 이유를 찾아 책에 나온 레몬즙의 원리와 비교해 보고 싶다.</p></details>
+            <details class="reflection-example">
+              <summary>탐구 계획 예시 보기</summary>
+              <p>독후감에 쓴 레몬즙 이야기를 떠올리니 비슷하게 신맛이 나는 식초도 궁금해졌다. 식초도 같은 원리로 생선 비린내를 줄일까?</p>
+              <p>먼저 레몬즙과 식초에 각각 어떤 산이 들어 있는지 찾아볼 생각이다. 그런 다음 식품과학 자료에서 식초가 생선 비린내에 어떤 영향을 주는지 찾아보고, 책에 나온 레몬즙의 원리와 비교해 보고 싶다.</p>
+            </details>
             <div class="reflection-question"><label for="reading-new-question">책을 읽고 생긴 질문</label>
-              <p id="reading-question-hint">어느 대목에서 무엇이 더 궁금해졌나요?</p>
+              <p id="reading-question-hint">독후감에 쓴 대목 하나를 골라, 그 대목에서 새로 생긴 궁금증을 질문으로 써 보세요.</p>
               <textarea id="reading-new-question" rows="3" aria-describedby="reading-question-hint" required></textarea></div>
             <div class="reflection-question"><label for="reading-plan">탐구 방법과 순서</label>
-              <p id="reading-plan-hint">먼저 무엇을 찾아보거나 관찰할 건가요? 그다음에는 무엇을 비교하거나 확인할지 적어 보세요.</p>
+              <p id="reading-plan-hint">그 질문을 알아보려면 먼저 무엇을 찾아보거나 관찰할 건가요? 그다음에 무엇을 비교하거나 확인할지도 적어 보세요.</p>
               <textarea id="reading-plan" rows="5" aria-describedby="reading-plan-hint" required></textarea></div>
           </fieldset>
           <fieldset class="reflection-block" data-reading-path="result" hidden disabled>
             <legend>심화 탐구 결과</legend>
-            <details class="reflection-example"><summary>심화 탐구 결과 예시 보기</summary><p>화학 시간에 중화 반응을 배우면서 요리할 때도 이 반응을 쓰는지 궁금했다.</p><p>책에서 레몬즙의 산이 생선 비린내를 내는 염기성 성분과 반응한다는 설명을 찾았다.</p><p>처음에는 레몬 향이 강해서 비린내가 덜 느껴진다고 생각했다. 이제는 비린내를 내던 성분이 산과 반응하면 공기 중으로 덜 날아가서 냄새가 줄어든다고 설명할 수 있다.</p></details>
+            <details class="reflection-example">
+              <summary>심화 탐구 결과 예시 보기</summary>
+              <p>독후감 끝에 남긴 질문은 화학 시간에 중화 반응을 배우다가 생겼다. 실험에서 본 반응이 요리할 때도 일어나는지 궁금했다.</p>
+              <p>책에서 레몬즙의 산이 생선 비린내를 내는 염기성 성분과 반응한다는 설명을 찾았다.</p>
+              <p>처음에는 레몬 향 때문에 비린내가 덜 느껴진다고 생각했다. 책을 읽고 비린내를 내던 성분이 산과 반응하면 공기 중으로 덜 날아가 냄새가 줄어들 수 있다는 걸 알았다. 생선에 레몬즙을 뿌리는 것도 요리할 때 일어나는 중화 반응의 한 예였다.</p>
+            </details>
             <div class="reflection-question"><label for="reading-class-question">수업 때 생긴 질문</label>
-              <p id="reading-class-hint">어떤 내용을 배우다가 이 질문이 생겼나요? 당시 궁금했던 점을 적어 보세요.</p>
+              <p id="reading-class-hint">독후감을 쓰며 떠올린 수업 질문을 골라 보세요. 그때 무엇을 배우다가 어떤 점이 궁금해졌나요?</p>
               <textarea id="reading-class-question" rows="3" aria-describedby="reading-class-hint" required></textarea></div>
             <div class="reflection-question"><label for="reading-evidence">책에서 찾은 근거</label>
-              <p id="reading-evidence-hint">질문에 답하는 데 도움이 된 사례나 설명을 책에서 하나 골라 자기 말로 소개해 보세요.</p>
+              <p id="reading-evidence-hint">그 수업 질문에 답하는 데 도움이 된 사례나 설명을 책에서 하나 골라 자기 말로 소개해 보세요.</p>
               <textarea id="reading-evidence" rows="3" aria-describedby="reading-evidence-hint" required></textarea></div>
             <div class="reflection-question"><label for="reading-result">책을 읽고 찾은 답</label>
-              <p id="reading-result-hint">그 사례나 설명을 읽고 무엇을 알게 됐나요? 처음 생각과 비교해 보세요.</p>
+              <p id="reading-result-hint">책에서 찾은 근거로 그 질문에 답해 보세요. 처음 생각과 비교하면 어떤가요?</p>
               <textarea id="reading-result" rows="5" aria-describedby="reading-result-hint" required></textarea></div>
           </fieldset>
           <p class="reflection-source">작성 내용은 이 화면에만 남습니다. 창을 닫거나 새로고침하기 전에 PDF를 내려받으세요.</p>

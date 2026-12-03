@@ -182,6 +182,7 @@ input[type=radio], input[type=checkbox] { accent-color: var(--green); }
 .reflection-types strong { display: block; margin-bottom: .14rem; color: var(--ink); font-weight: 740; }
 .reflection-source { margin: .7rem 0; color: var(--muted); font-size: .94rem; }
 .reflection-reading { margin-block: .95rem .3rem; }
+#reading-review-preview { margin: 0 .12rem .65rem; white-space: pre-wrap; overflow-wrap: anywhere; }
 .competency-options { display: flex; flex-wrap: wrap; gap: .4rem .65rem; margin-bottom: .75rem; }
 .competency-options label { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.5rem; padding: .4rem .65rem; border: 1px solid var(--line); border-radius: .36rem; font-size: .91rem; }
 .competency-options label:has(input:checked) { border-color: var(--green); background: var(--mint); }
