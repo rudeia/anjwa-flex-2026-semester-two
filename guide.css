@@ -123,12 +123,13 @@ h3 { font-size: 1.19rem; font-weight: 780; }
 .program dt { font-weight: 680; }
 .program dd { margin: 0; }
 .split { display: grid; grid-template-columns: minmax(12rem, .78fr) minmax(0, 1.5fr); gap: clamp(.75rem, 4vw, 4rem); align-items: start; }
-.schedule { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-.schedule li { position: relative; display: grid; grid-template-columns: minmax(0,1fr); gap: .18rem; padding: .8rem 0 .83rem 1.12rem; border-bottom: 1px solid var(--line); }
-.schedule li::before { content: ""; position: absolute; width: .38rem; height: .38rem; background: var(--blue); border-radius: 50%; top: 1.21rem; left: 0; }
-.schedule li strong { font-weight: 770; }
-.schedule li p, .schedule .date { color: var(--muted); }
-.schedule .date { font-size: .92rem; font-weight: 700; }
+.timetable { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.timetable + .timetable { margin-top: 2.25rem; }
+.timetable caption { text-align: left; padding-bottom: .75rem; color: var(--ink); font-size: 1.2rem; font-weight: 750; }
+.timetable th, .timetable td { text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); padding: .8rem clamp(.4rem, 2vw, 1.2rem); line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
+.timetable thead { background: var(--sky); color: var(--blue-dark); }
+.timetable th:first-child { width: clamp(5.7rem, 20vw, 12rem); }
+.timetable small { display: block; margin-top: .25rem; color: var(--muted); font-size: .92em; }
 .forms-band { background: #132d52; color: #fff; }
 .forms-band .section-head > p:last-child { color: #dce7f9; }
 .form-card { color: var(--ink); display: grid; align-content: start; justify-items: start; gap: .58rem; }
