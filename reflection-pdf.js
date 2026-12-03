@@ -71,14 +71,8 @@
       write(label, styles.label);
       write(value, styles.body);
     }
-    write("개인 자기평가서", styles.title);
-    for (const [label, value] of [
-      ["학번", data.studentNumber], ["이름", data.name],
-      ["활동명", data.activity], ["작성 양식", data.kind]
-    ]) section(label, value);
-    for (const answer of data.answers) section(answer.label, answer.value);
-    section("강조하고 싶은 역량", data.competencies.join(", "));
-    section("강조하고 싶은 장면", data.scene);
+    write(data.title, styles.title);
+    for (const { label, value } of data.sections) section(label, value);
     for (const [index, lines] of pages.entries()) {
       lines.push({
         text: (index + 1) + " / " + pages.length, x: margin, y: height - 29, style: styles.footer
@@ -196,10 +190,10 @@
     }
   }
 
-  async function downloadReflectionPdf(data) {
+  async function downloadSchoolPdf(data) {
     const { blob, pageCount } = await createDocument(data);
-    const stem = [data.studentNumber, data.name, "자기평가서"].filter(Boolean).join("_");
-    const filename = stem.replace(/[\\/:*?"<>|\u0000-\u001f]/g, "_").slice(0, 110) + ".pdf";
+    const stem = String(data.filename || data.title || "기록").replace(/[\\/:*?"<>|\u0000-\u001f]/g, "_").slice(0, 110);
+    const filename = (stem.replace(/[. ]+$/, "") || "기록") + ".pdf";
     // The same Blob URL download used by the curriculum helper's
     // FileSaveUtils fallback works on file:// as well as HTTPS.
     const url = URL.createObjectURL(blob);
@@ -216,5 +210,22 @@
     return { saved: true, method: "download", filename, pageCount, bytes: blob.size };
   }
 
+  async function downloadReflectionPdf(data) {
+    return downloadSchoolPdf({
+      title: "개인 자기평가서",
+      filename: [data.studentNumber, data.name, "자기평가서"].filter(Boolean).join("_"),
+      sections: [
+        { label: "학번", value: data.studentNumber },
+        { label: "이름", value: data.name },
+        { label: "활동명", value: data.activity },
+        { label: "작성 양식", value: data.kind },
+        ...data.answers,
+        { label: "강조하고 싶은 역량", value: data.competencies.join(", ") },
+        { label: "강조하고 싶은 장면", value: data.scene }
+      ]
+    });
+  }
+
+  window.downloadSchoolPdf = downloadSchoolPdf;
   window.downloadReflectionPdf = downloadReflectionPdf;
 })();

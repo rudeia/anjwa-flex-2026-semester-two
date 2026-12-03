@@ -23,35 +23,53 @@ function select(tab) {
   }
 }
 
-function show(tab, { replace = false, scroll = true } = {}) {
+function show(tab, { replace = false, scroll = true, target = tab.panel } = {}) {
   select(tab);
-  if (location.hash !== tab.link.hash) {
-    if (replace) history.replaceState(null, "", tab.link.hash);
-    else history.pushState(null, "", tab.link.hash);
+  const hash = "#" + target.id;
+  if (location.hash !== hash) {
+    if (replace) history.replaceState(null, "", hash);
+    else history.pushState(null, "", hash);
   }
-  if (scroll) scrollToTab(tab);
+  if (scroll) scrollToTarget(tab, target);
 }
 
-function scrollToTab(tab) {
-  const section = tab === tabs[0] ? hero : tab.panel;
+function scrollToTarget(tab, target) {
+  const section = tab === tabs[0] && target === tab.panel ? hero : target;
   section.scrollIntoView();
 }
 
+function destination(hash) {
+  const target = document.getElementById(hash.slice(1));
+  const tab = target && tabs.find((item) => item.panel.contains(target));
+  return tab ? { tab, target } : null;
+}
+
 function restoreTab() {
-  const tab = tabs.find(({ link }) => link.hash === location.hash);
-  select(tab ?? tabs[0]);
-  if (tab) scrollToTab(tab);
+  const item = destination(location.hash);
+  select(item?.tab ?? tabs[0]);
+  if (item) scrollToTarget(item.tab, item.target);
 }
 
 document.addEventListener("click", (event) => {
   if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   const link = event.target.closest("a[href^='#']");
   if (!link) return;
-  const tab = tabs.find((item) => item.link.hash === link.hash);
-  if (!tab) return;
+  if (link.classList.contains("skip")) {
+    event.preventDefault();
+    const active = tabs.find(({ panel }) => !panel.hidden);
+    active.panel.focus({ preventScroll: true });
+    active.panel.scrollIntoView();
+    return;
+  }
+  const item = destination(link.hash);
+  if (!item) return;
   event.preventDefault();
-  show(tab);
-  if (link !== tab.link) tab.panel.focus({ preventScroll: true });
+  const { tab, target } = item;
+  show(tab, { target });
+  if (link !== tab.link) {
+    if (target !== tab.panel) target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+  }
 });
 
 tabList.addEventListener("keydown", (event) => {
