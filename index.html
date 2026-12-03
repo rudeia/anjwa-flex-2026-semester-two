@@ -91,7 +91,7 @@
       <div class="section-head editor-heading">
           <p class="eyebrow">월요일 주제 프로젝트와 별도 활동</p>
           <h2 id="reading-title">교과 연계 진로 독서</h2>
-          <p>책 한 권을 읽고 독후감을 쓴 뒤, 탐구 계획과 심화 탐구 결과 중 하나를 작성하세요. 두 글을 한 PDF로 내려받아 제출합니다.</p>
+          <p>관심 있는 진로와 관련된 책을 한 권 읽고 독후감을 쓰세요. 이어서 탐구 계획이나 심화 탐구 결과 중 하나를 골라 쓰고, 두 글을 PDF 한 개로 내려받아 제출하세요.</p>
       </div>
       <div class="editor-layout">
         <aside class="editor-guide">
@@ -107,14 +107,9 @@
         <div class="editor-main">
         <div class="reading-guide" id="reading-library">
           <h3>우리학교 진로책방에서 책 고르기</h3>
-          <p>안좌고 교육과정 도우미의 진로책방에서 도서를 검색하거나 관심 계열과 학과를 차례로 선택하세요. 책 제목·저자와 청구기호를 확인하고, 대출 가능 여부는 사서 선생님이나 ‘독서로’에서 확인하세요.</p>
+          <p>안좌고 교육과정 도우미의 진로책방에서 책을 검색해 보세요. 관심 있는 계열과 학과를 골라 책을 둘러봐도 좋아요. 책을 고르면 제목과 저자, 청구기호를 확인하세요. 지금 빌릴 수 있는지는 ‘독서로’에서 확인하거나 사서 선생님께 물어보세요.</p>
           <a class="button primary" href="https://script.google.com/macros/s/AKfycbyNapqntayrAWFub8NQHwnuU4cPkwQqvMyFtRK36Urv4NpjY13hg8Bd-Vsws1hvwHwICA/exec" target="_blank" rel="noopener noreferrer">우리학교 진로책방에서 책 찾기 (새 창)</a>
-          <details class="plan-ideas">
-            <summary>한 권으로 살펴보는 선택 활동 예시</summary>
-            <p>진로책방의 <strong>자연 → 화학과</strong>에 있는 김민경의 『우리집에 화학자가 산다』를 예로 들어 볼까요?</p>
-            <p><strong>탐구 계획 예시</strong> · 읽다가 “용도가 비슷한 생활용품도 왜 다른 재료를 쓸까?”라는 질문이 생겼다면, 제품 두 개의 재질 표시를 조사하고 물질의 성질을 어떤 기준으로 비교할지 계획을 적습니다.</p>
-            <p><strong>심화 탐구 예시</strong> · 화학 수업 때부터 “물질의 성질은 제품의 쓰임과 어떻게 연결될까?”가 궁금했다면, 책에서 실제 사례를 찾아 그 성질로 재료 선택의 이유를 설명하고, 처음 예상과 비교합니다.</p>
-          </details>
+          <p>아래에는 김민경의 『우리집에 화학자가 산다』로 쓴 가상 예시가 있습니다. 진로책방의 <strong>자연 → 화학과</strong>에서 찾을 수 있는 책입니다. <a class="text-link" href="https://www.mcst.go.kr/site/s_culture/book/bookView.jsp?pDetailSeq=1314" target="_blank" rel="noopener noreferrer">예시 도서 소개 (새 창)</a></p>
         </div>
         <form id="reading-editor" method="dialog" autocomplete="off">
           <fieldset class="reflection-block">
@@ -131,32 +126,40 @@
           </fieldset>
           <fieldset class="reflection-block" id="reading-report">
             <legend>공통 · 교과 연계 독후감</legend>
-            <label for="reading-review">독후감</label>
-            <p id="review-guide">이 책을 고른 이유와 기억에 남은 대목을 자기 말로 소개하세요. 그 대목을 수업에서 배운 개념과 연결하고, 관심 있는 진로에 대해 어떤 생각이 들었는지 적어 보세요.</p>
+            <p id="review-guide">이 책을 고른 이유를 적고, 기억에 남은 대목 하나를 자기 말로 소개해 보세요. 그 대목을 읽으며 수업에서 배운 어떤 내용이 떠올랐나요? 관심 있는 일이나 직업에 대해 어떤 생각이 들었는지도 적어 보세요.</p>
+            <details class="reflection-example"><summary>독후감 예시 보기</summary><p>조리사가 되고 싶어서 주방에서 쓰는 재료 이야기가 담긴 이 책을 골랐다. 생선에 레몬즙을 뿌리는 건 자주 봤는데, 거기서 화학 시간에 배운 중화 반응이 일어난다는 게 신기했다. 나도 요리할 때 누가 “레몬은 왜 넣어?” 하고 물으면 그 이유까지 설명해 주고 싶다.</p></details>
+            <label for="reading-review">나의 독후감</label>
             <textarea id="reading-review" name="review" rows="7" aria-describedby="review-guide" required></textarea>
           </fieldset>
           <fieldset class="reflection-block" id="reading-choice">
             <legend>선택 활동 · 한 가지 고르기</legend>
             <div class="reflection-types">
-              <label><input type="radio" name="readingPath" value="plan" required><span><strong>탐구 계획</strong>책을 읽다가 새로 생긴 질문을 어떻게 알아볼지 계획합니다.</span></label>
-              <label><input type="radio" name="readingPath" value="result" required><span><strong>심화 탐구 결과</strong>수업에서 남았던 질문을 책으로 탐구한 결과를 정리합니다.</span></label>
+              <label><input type="radio" name="readingPath" value="plan" required><span><strong>탐구 계획</strong>책을 읽다가 새로 궁금해진 점이 있나요? 앞으로 어떻게 알아볼지 써 보세요.</span></label>
+              <label><input type="radio" name="readingPath" value="result" required><span><strong>심화 탐구 결과</strong>수업 때부터 궁금했던 점이 있나요? 책에서 어떤 단서를 찾았고 무엇을 알게 됐는지 써 보세요.</span></label>
             </div>
           </fieldset>
           <fieldset class="reflection-block" data-reading-path="plan" hidden disabled>
             <legend>탐구 계획</legend>
-            <label for="reading-new-question">책에서 생긴 탐구 질문</label>
-            <textarea id="reading-new-question" rows="3" placeholder="어느 대목을 읽고 무엇이 더 궁금해졌나요?" required></textarea>
-            <label for="reading-plan">탐구 방법과 진행 순서</label>
-            <textarea id="reading-plan" rows="5" placeholder="교과 개념을 떠올리며, 어떤 자료를 찾아 무엇을 관찰하거나 비교할지 순서대로 적어 보세요." required></textarea>
+            <details class="reflection-example"><summary>탐구 계획 예시 보기</summary><p>생선에 레몬즙을 뿌리면 비린내가 줄어든다는 대목에서 궁금한 게 생겼다. 레몬처럼 신맛이 나는 식초도 같은 역할을 할까?</p><p>먼저 레몬즙과 식초에는 각각 어떤 산이 들어 있는지 찾아볼 생각이다. 그런 다음 식품과학 자료에서 생선 요리에 식초를 쓰는 이유를 찾아 책에 나온 레몬즙의 원리와 비교해 보고 싶다.</p></details>
+            <div class="reflection-question"><label for="reading-new-question">책을 읽고 생긴 질문</label>
+              <p id="reading-question-hint">어느 대목에서 무엇이 더 궁금해졌나요?</p>
+              <textarea id="reading-new-question" rows="3" aria-describedby="reading-question-hint" required></textarea></div>
+            <div class="reflection-question"><label for="reading-plan">탐구 방법과 순서</label>
+              <p id="reading-plan-hint">먼저 무엇을 찾아보거나 관찰할 건가요? 그다음에는 무엇을 비교하거나 확인할지 적어 보세요.</p>
+              <textarea id="reading-plan" rows="5" aria-describedby="reading-plan-hint" required></textarea></div>
           </fieldset>
           <fieldset class="reflection-block" data-reading-path="result" hidden disabled>
             <legend>심화 탐구 결과</legend>
-            <label for="reading-class-question">수업에서 남았던 질문</label>
-            <textarea id="reading-class-question" rows="3" placeholder="어떤 개념을 배우다가 이 질문이 생겼나요?" required></textarea>
-            <label for="reading-evidence">책에서 찾은 근거</label>
-            <textarea id="reading-evidence" rows="3" placeholder="질문에 답하는 데 도움이 된 사례나 설명을 적어 보세요." required></textarea>
-            <label for="reading-result">탐구 결과와 달라진 생각</label>
-            <textarea id="reading-result" rows="5" placeholder="책의 근거를 바탕으로 찾은 답은 무엇인가요? 처음 예상과 비교해 보세요." required></textarea>
+            <details class="reflection-example"><summary>심화 탐구 결과 예시 보기</summary><p>화학 시간에 중화 반응을 배우면서 요리할 때도 이 반응을 쓰는지 궁금했다.</p><p>책에서 레몬즙의 산이 생선 비린내를 내는 염기성 성분과 반응한다는 설명을 찾았다.</p><p>처음에는 레몬 향이 강해서 비린내가 덜 느껴진다고 생각했다. 이제는 비린내를 내던 성분이 산과 반응하면 공기 중으로 덜 날아가서 냄새가 줄어든다고 설명할 수 있다.</p></details>
+            <div class="reflection-question"><label for="reading-class-question">수업 때 생긴 질문</label>
+              <p id="reading-class-hint">어떤 내용을 배우다가 이 질문이 생겼나요? 당시 궁금했던 점을 적어 보세요.</p>
+              <textarea id="reading-class-question" rows="3" aria-describedby="reading-class-hint" required></textarea></div>
+            <div class="reflection-question"><label for="reading-evidence">책에서 찾은 근거</label>
+              <p id="reading-evidence-hint">질문에 답하는 데 도움이 된 사례나 설명을 책에서 하나 골라 자기 말로 소개해 보세요.</p>
+              <textarea id="reading-evidence" rows="3" aria-describedby="reading-evidence-hint" required></textarea></div>
+            <div class="reflection-question"><label for="reading-result">책을 읽고 찾은 답</label>
+              <p id="reading-result-hint">그 사례나 설명을 읽고 무엇을 알게 됐나요? 처음 생각과 비교해 보세요.</p>
+              <textarea id="reading-result" rows="5" aria-describedby="reading-result-hint" required></textarea></div>
           </fieldset>
           <p class="reflection-source">작성 내용은 이 화면에만 남습니다. 창을 닫거나 새로고침하기 전에 PDF를 내려받으세요.</p>
           <button class="button primary pdf-download" type="submit" disabled>진로 독서 PDF 내려받기</button>
