@@ -126,15 +126,20 @@ summary { cursor: pointer; }
 
 /* Dates and periods stay in the same row as their activity on small screens. */
 .timetable { width: 100%; border-spacing: 0; border-collapse: separate; table-layout: fixed; border: 1px solid var(--line); border-radius: .55rem; overflow: hidden; background: #fff; }
-.timetable + .timetable, .timetable-note + .timetable { margin-top: 2rem; }
+.schedule-navigation { display: flex; flex-wrap: wrap; gap: .45rem 1rem; margin: 0 0 1rem; }
+.timetable + .timetable { margin-top: 2rem; }
 .timetable-note { margin-top: .6rem; color: var(--muted); font-size: .94rem; }
 .timetable caption { text-align: left; padding: 0 0 .7rem; color: var(--ink); font-size: 1.18rem; line-height: 1.45; font-weight: 760; }
 .timetable th, .timetable td { padding: .83rem clamp(.62rem, 1.8vw, 1.25rem); text-align: left; vertical-align: top; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
 .timetable thead { background: #e1ece4; color: var(--green-deep); }
+.timetable thead th, .timetable tbody th { text-align: center; }
 .timetable tbody :is(th,td) { border-top: 1px solid var(--line); }
-.timetable th:first-child { width: clamp(5.2rem, 19%, 12rem); }
-.timetable tbody th { font-weight: 700; }
+.timetable thead th + th, .timetable td { border-inline-start: 1px solid var(--line); }
+.timetable th:first-child { width: 13%; white-space: nowrap; }
+.timetable tbody th { background: var(--cream); font-weight: 700; }
+.timetable td[rowspan] { background: #f3f8f4; }
 .timetable small { display: block; margin-top: .22rem; font-size: .88em; color: var(--muted); }
+.timetable-grades { display: grid; gap: .32rem; margin: 0; padding: 0; list-style: none; }
 
 /* The writing desk: adjacent section guide and single-column entry sheet. */
 .editor-heading { padding-bottom: 1.55rem; border-bottom: 1px solid var(--line); }
@@ -233,8 +238,9 @@ input[type=radio], input[type=checkbox] { accent-color: var(--green); }
   .student-fields { gap: .15rem .65rem; }
   .editor-heading { padding-bottom: 1.1rem; }
   .reflection-types { grid-template-columns: 1fr; }
-  .timetable th, .timetable td { padding: .65rem .48rem; font-size: .94rem; }
-  .timetable th:first-child { width: 21%; }
+  .timetable th, .timetable td { padding: .65rem .38rem; font-size: .94rem; }
+  .timetable th:first-child { padding-inline: .2rem; }
+  .timetable-weekday, .timetable-grades strong { display: block; }
 }
 @media (max-width: 34rem) {
   :root { --header-offset: 8.65rem; }
@@ -247,7 +253,6 @@ input[type=radio], input[type=checkbox] { accent-color: var(--green); }
   .nav a { min-height: 2.35rem; padding: .28rem .12rem; font-size: .88rem; }
   .brand { font-size: .98rem; }
   .brand-unit { font-size: .78rem; }
-  .timetable th:first-child { width: 22%; }
 }
 @media (max-width: 23rem) {
   :root { --page: calc(100% - 1.45rem); }
