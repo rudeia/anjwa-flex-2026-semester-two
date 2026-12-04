@@ -126,7 +126,8 @@ summary { cursor: pointer; }
 
 /* Dates and periods stay in the same row as their activity on small screens. */
 .timetable { width: 100%; border-spacing: 0; border-collapse: separate; table-layout: fixed; border: 1px solid var(--line); border-radius: .55rem; overflow: hidden; background: #fff; }
-.timetable + .timetable { margin-top: 2rem; }
+.timetable + .timetable, .timetable-note + .timetable { margin-top: 2rem; }
+.timetable-note { margin-top: .6rem; color: var(--muted); font-size: .94rem; }
 .timetable caption { text-align: left; padding: 0 0 .7rem; color: var(--ink); font-size: 1.18rem; line-height: 1.45; font-weight: 760; }
 .timetable th, .timetable td { padding: .83rem clamp(.62rem, 1.8vw, 1.25rem); text-align: left; vertical-align: top; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
 .timetable thead { background: #e1ece4; color: var(--green-deep); }
