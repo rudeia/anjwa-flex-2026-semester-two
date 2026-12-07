@@ -11,6 +11,24 @@
   <script src="./reflection-pdf.js" defer></script>
   <script src="./reflection.js" defer></script>
   <script src="./reading.js" defer></script>
+
+    <style id="project-block-styles">
+      .project-block-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;list-style:none;padding:0;margin:1rem 0;align-items:start}
+      .project-block{min-width:0;border:1px solid #bfd1c5;border-radius:1rem;background:#fff;box-shadow:0 2px 8px #173d2820;overflow:hidden}
+      .project-block summary{display:grid;grid-template-columns:2.1rem minmax(0,1fr) 1.5rem;align-items:center;gap:.65rem;cursor:pointer;padding:1rem;min-height:76px;list-style:none;color:#16382a}
+      .project-block summary::-webkit-details-marker{display:none}
+      .project-block summary:hover,.project-block[open] summary{background:#eff8f2}
+      .project-block summary:focus-visible{outline:3px solid #2f7053;outline-offset:-4px}
+      .project-block summary::after{content:'+';grid-column:3;grid-row:1;text-align:center;font-size:1.3rem;line-height:1}
+      .project-block[open] summary::after{content:'−'}
+      .project-block-no{display:grid;place-items:center;min-height:2rem;border-radius:.55rem;background:#dcefe3;font-size:.8rem;font-weight:800}
+      .project-block-label{display:block;font-weight:800;overflow-wrap:anywhere}
+      .project-block-status{display:block;font-size:.75rem;font-weight:650;margin-top:.2rem;color:#516558}
+      .project-block-body{padding:.9rem 1rem 1rem;border-top:1px solid #e2ebe6}
+      .project-block-body strong,.project-block-body p{overflow-wrap:anywhere;word-break:keep-all}
+      .project-block-body p{margin:.45rem 0 0;color:#3b5145}
+      @media(max-width:600px){.project-block-grid{grid-template-columns:minmax(0,1fr)}}
+    </style>
 </head>
 <body>
   <a class="skip" href="#main">본문 바로가기</a>
@@ -78,18 +96,18 @@
         <div class="program-grid"><article class="program"><h3>화학 계열 탐구</h3><p>참여자 배정 완료</p></article><article class="program"><h3>물리학 계열 탐구</h3><p>참여자 배정 완료</p></article></div>
         <a class="text-link" href="#reading">교과 연계 진로 독서 작성하기</a>
         <!-- student-project-preview:start -->
-        <div class="section-head past-head" id="project-list"><h2>2학기 신청 프로젝트</h2><p>학생이 제출한 제목 그대로입니다. 8·9번은 기존 배정이며, 나머지는 최종 편성 전입니다.</p></div>
-        <ol aria-label="신청 프로젝트 목록" style="padding-inline-start:1.6rem">
-          <li style="margin-block:.55rem">문화 차이에 따른 영어 의사소통 방법 탐구</li>
-          <li style="margin-block:.55rem">스포츠산업의 경제적 가치</li>
-          <li style="margin-block:.55rem">우리는 정말 스스로 선택하고 있을까?</li>
-          <li style="margin-block:.55rem">만들고자 한 디저트의 레시피와 제빵사가 되려면 어떻게 해야할 지</li>
-          <li style="margin-block:.55rem">응급상황시 대처방법을 알아보자! 부목만들기 다양한 재료를 활용한 부목 모형 제작 및 근골격계 보호 원리 탐구</li>
-          <li style="margin-block:.55rem">경호원의 대한 탐구</li>
-          <li style="margin-block:.55rem">장애, 비장애 유아의 정서발달과 사회적 상호작용을 지원하는 통합교육 교구 개발</li>
-          <li style="margin-block:.55rem">각종 산업분야에서 활용되는 중요 공학 법칙들을 실험으로 알아보기. <small>· 물리 기존 배정</small></li>
-          <li style="margin-block:.55rem">디지털 센서를 활용한 산염기·중화반응 실험, 미세먼지농도 측정 실험 <small>· 화학 기존 배정</small></li>
-          <li style="margin-block:.55rem">동일한 대사여도 목소리의 높낮이, 말하는 속도, 강세 및 억양에 따라 듣는 이가 인식하는 감정에 차이가 나타날까?</li>
+        <div class="section-head past-head" id="project-list"><h2>2학기 신청 프로젝트</h2><p>블록을 누르면 학생이 제출한 제목과 한 줄 소개가 열립니다.</p></div>
+        <ol class="project-block-grid" aria-label="신청 프로젝트 목록">
+          <li><details class="project-block"><summary><span class="project-block-no">01</span><span><span class="project-block-label">영어와 문화</span><span class="project-block-status">최종 편성 전</span></span></summary><div class="project-block-body"><strong>문화 차이에 따른 영어 의사소통 방법 탐구</strong><p>문화에 따라 영어로 소통하는 방식이 어떻게 달라지는지 살펴봅니다.</p></div></details></li>
+          <li><details class="project-block"><summary><span class="project-block-no">02</span><span><span class="project-block-label">스포츠 경제</span><span class="project-block-status">최종 편성 전</span></span></summary><div class="project-block-body"><strong>스포츠산업의 경제적 가치</strong><p>스포츠 산업이 만들어 내는 경제적 가치를 탐구합니다.</p></div></details></li>
+          <li><details class="project-block"><summary><span class="project-block-no">03</span><span><span class="project-block-label">선택과 넛지</span><span class="project-block-status">최종 편성 전</span></span></summary><div class="project-block-body"><strong>우리는 정말 스스로 선택하고 있을까?</strong><p>주변 환경이 우리의 선택에 어떤 영향을 주는지 살펴봅니다.</p></div></details></li>
+          <li><details class="project-block"><summary><span class="project-block-no">04</span><span><span class="project-block-label">디저트와 제빵</span><span class="project-block-status">최종 편성 전</span></span></summary><div class="project-block-body"><strong>만들고자 한 디저트의 레시피와 제빵사가 되려면 어떻게 해야할 지</strong><p>디저트 레시피를 탐구하고 제빵사라는 직업을 알아봅니다.</p></div></details></li>
+          <li><details class="project-block"><summary><span class="project-block-no">05</span><span><span class="project-block-label">응급처치와 부목</span><span class="project-block-status">최종 편성 전</span></span></summary><div class="project-block-body"><strong>응급상황시 대처방법을 알아보자! 부목만들기 다양한 재료를 활용한 부목 모형 제작 및 근골격계 보호 원리 탐구</strong><p>부목을 만들어 보고 뼈와 근육을 보호하는 원리를 탐구합니다.</p></div></details></li>
+          <li><details class="project-block"><summary><span class="project-block-no">06</span><span><span class="project-block-label">경호와 안전</span><span class="project-block-status">최종 편성 전</span></span></summary><div class="project-block-body"><strong>경호원의 대한 탐구</strong><p>경호원이 하는 일과 그 역할의 의미를 알아봅니다.</p></div></details></li>
+          <li><details class="project-block"><summary><span class="project-block-no">07</span><span><span class="project-block-label">통합교육 교구</span><span class="project-block-status">최종 편성 전</span></span></summary><div class="project-block-body"><strong>장애, 비장애 유아의 정서발달과 사회적 상호작용을 지원하는 통합교육 교구 개발</strong><p>장애·비장애 유아가 함께 사용할 수 있는 교구를 구상합니다.</p></div></details></li>
+          <li><details class="project-block"><summary><span class="project-block-no">08</span><span><span class="project-block-label">산업과 물리</span><span class="project-block-status">물리 · 배정 완료</span></span></summary><div class="project-block-body"><strong>각종 산업분야에서 활용되는 중요 공학 법칙들을 실험으로 알아보기.</strong><p>산업에서 쓰이는 물리 법칙을 실험으로 살펴봅니다.</p></div></details></li>
+          <li><details class="project-block"><summary><span class="project-block-no">09</span><span><span class="project-block-label">화학과 환경</span><span class="project-block-status">화학 · 배정 완료</span></span></summary><div class="project-block-body"><strong>디지털 센서를 활용한 산염기·중화반응 실험, 미세먼지농도 측정 실험</strong><p>디지털 센서로 산·염기 중화 반응과 미세먼지 농도를 살펴봅니다.</p></div></details></li>
+          <li><details class="project-block"><summary><span class="project-block-no">10</span><span><span class="project-block-label">목소리와 감정</span><span class="project-block-status">최종 편성 전</span></span></summary><div class="project-block-body"><strong>동일한 대사여도 목소리의 높낮이, 말하는 속도, 강세 및 억양에 따라 듣는 이가 인식하는 감정에 차이가 나타날까?</strong><p>같은 대사도 목소리와 말하는 방식에 따라 감정이 어떻게 다르게 전달되는지 살펴봅니다.</p></div></details></li>
         </ol>
         <!-- student-project-preview:end -->
         <div class="section-head past-head"><h2>1학기 탐구 사례</h2><p>2026학년도 1학기 안좌고 프로젝트 발표회에서 세 팀이 공유한 활동입니다.</p></div>
